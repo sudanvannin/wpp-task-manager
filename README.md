@@ -60,7 +60,7 @@ pip install -r requirements.txt
 
 ### 4. Configure as variáveis de ambiente
 
-Crie um arquivo `.env` na raiz do projeto:
+Rode `python setup.py` para gerar o `.env` de forma interativa, ou crie o arquivo `.env` na raiz do projeto:
 
 ```env
 # Twilio Configuration
@@ -70,6 +70,8 @@ TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886
 
 # Google Gemini API
 GEMINI_API_KEY=sua_chave_api_gemini_aqui
+# Opcional: modelo usado nas sugestões (padrão: gemini-2.5-flash)
+GEMINI_MODEL=gemini-2.5-flash
 
 # Application Settings
 DATABASE_URL=sqlite:///./taskmanager.db
@@ -121,9 +123,11 @@ Configure o webhook no Twilio:
 2. Em "When a message comes in", adicione: `https://sua-url.com/webhook`
 3. Método: `POST`
 
+Com `DEBUG=False`, o webhook só aceita requisições assinadas pelo Twilio (cabeçalho `X-Twilio-Signature`). Com `DEBUG=True`, a assinatura não é conferida, para facilitar testes locais.
+
 ## Configuração do Google Gemini AI 🧠
 
-1. Acesse [Google AI Studio](https://makersuite.google.com/app/apikey)
+1. Acesse [Google AI Studio](https://aistudio.google.com/app/apikey)
 2. Crie uma API Key gratuita
 3. Adicione a key no arquivo `.env`
 
@@ -190,8 +194,10 @@ wpp-task-manager/
 │   └── settings.py         # Configurações da aplicação
 ├── .env                    # Variáveis de ambiente (criar)
 ├── .gitignore
+├── LICENSE
 ├── main.py                 # Aplicação FastAPI
 ├── requirements.txt        # Dependências
+├── setup.py                # Gera o .env de forma interativa
 └── README.md
 ```
 
@@ -226,7 +232,7 @@ Usuário: lembrete diário 9h tomar vitamina
 Bot: ✅ Lembrete criado com sucesso!
      📅 Data/Hora: 18/10/2025 às 09:00
      💬 Mensagem: tomar vitamina
-     🔄 Recorrência: daily
+     🔄 Recorrência: diária
 ```
 
 ### 3. Obter sugestões de IA
@@ -267,7 +273,7 @@ echo "web: uvicorn main:app --host 0.0.0.0 --port \$PORT" > Procfile
 
 # Deploy
 heroku create seu-app-name
-git push heroku main
+git push heroku master
 ```
 
 ## Desenvolvimento 🔧
